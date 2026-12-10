@@ -100,7 +100,7 @@ def plot_comparison(table, output: Path):
     axis = table.set_index("model")[metrics].plot.bar(figsize=(15, 6), width=0.8)
     axis.set(ylim=(0, 1.05), ylabel="Test score", title="Final test comparison")
     axis.tick_params(axis="x", rotation=35)
-    axis.legend(loc="lower right", fontsize=8)
+    axis.legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=8)
     axis.figure.tight_layout()
     axis.figure.savefig(output / "figures" / "model_comparison.png")
     plt.close(axis.figure)

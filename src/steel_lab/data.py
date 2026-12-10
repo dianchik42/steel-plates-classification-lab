@@ -21,6 +21,7 @@ from sklearn.model_selection import train_test_split
 
 DATA_URL = "https://archive.ics.uci.edu/static/public/198/steel+plates+faults.zip"
 SOURCE_URL = "https://archive.ics.uci.edu/dataset/198/steel+plates+faults"
+EXPECTED_SHA256 = "08994f5b0185a8e6cc22afe9910fd36834990fb1ca30852ed79012a832fbff55"
 FEATURES = [
     "X_Minimum", "X_Maximum", "Y_Minimum", "Y_Maximum", "Pixels_Areas",
     "X_Perimeter", "Y_Perimeter", "Sum_of_Luminosity", "Minimum_of_Luminosity",
@@ -60,6 +61,9 @@ def load_data(cache_dir: Path):
         with ZipFile(BytesIO(archive)) as zipped:
             raw.write_bytes(zipped.read("Faults.NNA"))
             names.write_bytes(zipped.read("Faults27x7_var"))
+    raw_hash = sha256(raw.read_bytes()).hexdigest()
+    if raw_hash != EXPECTED_SHA256:
+        raise ValueError("Контрольная сумма Faults.NNA изменилась: проверьте источник данных")
     columns = names.read_text(encoding="utf-8-sig").split()
     if columns != FEATURES + CLASSES:
         raise ValueError("Схема UCI отличается от ожидаемых 27 признаков и 7 меток")
@@ -80,7 +84,7 @@ def load_data(cache_dir: Path):
     y = pd.Series(frame[CLASSES].to_numpy().argmax(axis=1), index=frame.index, name="class")
     audit = {
         "source": SOURCE_URL, "doi": "10.24432/C5J88N", "license": "CC BY 4.0",
-        "raw_sha256": sha256(raw.read_bytes()).hexdigest(),
+        "raw_sha256": raw_hash,
         "original_rows": original_rows, "rows_after_deduplication": len(X),
         "exact_duplicates_removed": exact_duplicates, "missing_values": 0,
         "features": FEATURES, "classes": CLASSES,

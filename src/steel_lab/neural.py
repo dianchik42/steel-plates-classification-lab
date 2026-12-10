@@ -99,6 +99,21 @@ def run_neural(split, output: Path, config_path: Path, seed=42, quick=False):
     configs_by_name = {name: config for name, _, _, config in configs}
     log_root = output / "tensorboard"
     log_root.mkdir(parents=True, exist_ok=True)
+    from tensorboard.plugins.hparams import api as hp
+    experiment_writer = tf.summary.create_file_writer(str(log_root))
+    hparam_domains = {}
+    for key in configs[0][3]:
+        values = [json.dumps(config[key]) if isinstance(config[key], list) else config[key]
+                  for _, _, _, config in configs]
+        hparam_domains[key] = hp.HParam(key, hp.Discrete(sorted(set(values), key=str)))
+    with experiment_writer.as_default():
+        hp.hparams_config(hparams=list(hparam_domains.values()), metrics=[
+            hp.Metric("validation/accuracy", display_name="Validation accuracy"),
+            hp.Metric("validation/f1_macro", display_name="Validation macro F1"),
+            hp.Metric("validation/roc_auc_ovr_macro", display_name="Validation ROC-AUC"),
+        ])
+    experiment_writer.flush()
+    experiment_writer.close()
     for name, changed, value, config in configs:
         started = perf_counter()
         print(f"[TensorFlow] {name}: {config}", flush=True)
@@ -107,7 +122,7 @@ def run_neural(split, output: Path, config_path: Path, seed=42, quick=False):
         model = build_model(config, seed)
         (folder / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
         with (folder / "architecture.txt").open("w", encoding="utf-8") as file:
-            model.summary(print_fn=lambda line: file.write(line + "\n"))
+            model.summary(print_fn=lambda line, **kwargs: file.write(line + "\n"))
 
         class ValidationMetrics(tf.keras.callbacks.Callback):
             def on_epoch_end(self, epoch, logs=None):
@@ -124,7 +139,7 @@ def run_neural(split, output: Path, config_path: Path, seed=42, quick=False):
             make_dataset(X_train, split.y_train, config["batch_size"], seed, True),
             validation_data=make_dataset(X_val, split.y_validation,
                 config["batch_size"], seed, False),
-            epochs=config["epochs"], verbose=0,
+            epochs=config["epochs"], verbose=0, shuffle=False,
             class_weight=class_weights(split.y_train, config["balanced_classes"]),
             callbacks=[ValidationMetrics(), tf.keras.callbacks.TensorBoard(
                 log_dir=str(log_root / name), histogram_freq=1,
@@ -138,6 +153,15 @@ def run_neural(split, output: Path, config_path: Path, seed=42, quick=False):
                **metrics(split.y_validation, probabilities.argmax(axis=1), probabilities),
                "validation_loss": float(history.history["val_loss"][-1]),
                "training_seconds": perf_counter() - started}
+        # Отдельная вкладка HParams позволяет сравнивать конфигурации в TensorBoard.
+        hparams_writer = tf.summary.create_file_writer(str(log_root / name / "hparams"))
+        with hparams_writer.as_default():
+            hp.hparams({key: json.dumps(val) if isinstance(val, list) else val
+                        for key, val in config.items()})
+            for metric in ("accuracy", "f1_macro", "roc_auc_ovr_macro"):
+                tf.summary.scalar("validation/" + metric, row[metric], step=config["epochs"])
+        hparams_writer.flush()
+        hparams_writer.close()
         rows.append(row)
         pd.DataFrame(rows).to_csv(output / "neural_experiments.csv", index=False)
     # Детерминированное разрешение равенств: macro F1, затем loss, затем имя.
@@ -155,7 +179,7 @@ def run_neural(split, output: Path, config_path: Path, seed=42, quick=False):
     print(f"[TensorFlow] Final refit: {best['experiment']}", flush=True)
     final_model = build_model(best_config, seed)
     final_history = final_model.fit(make_dataset(X_dev_scaled, y_dev,
-        best_config["batch_size"], seed, True), epochs=best_config["epochs"], verbose=0,
+        best_config["batch_size"], seed, True), epochs=best_config["epochs"], verbose=0, shuffle=False,
         class_weight=class_weights(y_dev, best_config["balanced_classes"]),
         callbacks=[tf.keras.callbacks.TensorBoard(log_dir=str(log_root / "final_refit"),
             histogram_freq=1, profile_batch=0)])

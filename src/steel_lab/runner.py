@@ -59,7 +59,7 @@ def main(argv=None):
     split.X_train.describe().T.to_csv(args.output / "training_feature_statistics.csv")
     plot_eda(split.X_train, split.y_train, args.output)
     versions = {}
-    for package in ("numpy", "pandas", "scipy", "scikit-learn", "matplotlib", "tensorflow", "keras", "tensorboard", "joblib"):
+    for package in ("numpy", "pandas", "scipy", "scikit-learn", "matplotlib", "tensorflow", "keras", "tensorboard", "setuptools", "joblib"):
         try:
             versions[package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:

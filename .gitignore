@@ -8,4 +8,5 @@ data/raw/
 results/**/models/
 results/**/tensorboard/
 results/**/checkpoints/
+results/smoke*/
 .DS_Store

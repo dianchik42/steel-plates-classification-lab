@@ -74,10 +74,12 @@ def run_classical(split, output: Path, seed=42, quick=False, jobs=2):
         print(f"[sklearn] {name}: baseline + CV search", flush=True)
         experiment = output / "classical" / name
         experiment.mkdir(parents=True, exist_ok=True)
+        (experiment / "search_space.json").write_text(
+            json.dumps(grid, indent=2), encoding="utf-8")
         base_scores = cross_validate(clone(pipeline), split.X_train, split.y_train,
             scoring=SCORING, cv=folds, n_jobs=jobs, error_score="raise")
         search = GridSearchCV(pipeline, grid, scoring=SCORING, refit="f1_macro",
-            cv=folds, n_jobs=jobs, return_train_score=True, error_score="raise")
+            cv=folds, n_jobs=jobs, return_train_score=True, error_score="raise", verbose=1)
         search.fit(split.X_train, split.y_train)
         results = pd.DataFrame(search.cv_results_)
         results.to_csv(experiment / "cv_results.csv", index=False)
