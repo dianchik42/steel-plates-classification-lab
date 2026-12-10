@@ -1,0 +1,12 @@
+{
+  "hidden_layers": [
+    64,
+    32
+  ],
+  "activation": "relu",
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "epochs": 120,
+  "dropout": 0.0,
+  "balanced_classes": false
+}

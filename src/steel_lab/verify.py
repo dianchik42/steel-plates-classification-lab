@@ -32,6 +32,9 @@ def verify(folder: Path):
         name = row["model"]
         prediction = pd.read_csv(folder / "evaluation" / name / "predictions.csv")
         np.testing.assert_array_equal(prediction.source_row, test_ids)
+        class_report = pd.read_csv(folder / "evaluation" / name / "classification_report.csv", index_col=0)
+        np.testing.assert_array_equal(class_report.loc[CLASSES, "support"],
+                                      np.bincount(prediction.true_class, minlength=len(CLASSES)))
         recalculated = metrics(prediction.true_class, prediction.predicted_class, prediction[columns].to_numpy())
         for key, value in recalculated.items():
             np.testing.assert_allclose(value, row[key], rtol=1e-8, atol=1e-8)

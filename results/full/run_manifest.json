@@ -1,0 +1,30 @@
+{
+  "started_at_utc": "2026-12-10T21:06:41.310441+00:00",
+  "python": "3.12.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.8",
+    "tensorflow": "2.20.0",
+    "keras": "3.16.0",
+    "tensorboard": "2.20.0",
+    "joblib": "1.6.0"
+  },
+  "seed": 42,
+  "quick": false,
+  "stage": "all",
+  "jobs": 2,
+  "sizes": {
+    "train": 1164,
+    "validation": 388,
+    "test": 389
+  },
+  "selection_metric": "macro F1",
+  "test_used_for_hyperparameter_selection": false,
+  "protocol": "Classical: CV on train; NN: validation; final refit on train+validation; final evaluation on test.",
+  "finished_at_utc": "2026-12-10T21:20:28.877798+00:00",
+  "elapsed_seconds": 830.0013582999818
+}

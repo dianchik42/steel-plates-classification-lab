@@ -1,0 +1,9 @@
+model,baseline_cv_f1_macro,best_cv_f1_macro,std_cv_f1_macro,validation_f1_macro,best_parameters,selection_basis
+GaussianNB,0.6306526773872466,0.6321731153764866,0.01792375824070846,0.6311869593721083,"{""model__var_smoothing"": 1e-05}",5-fold train CV macro F1
+MultinomialNB,0.3627587018170636,0.5044108931715723,0.014611007646982073,0.49403348080032605,"{""model__alpha"": 1.0, ""model__fit_prior"": false}",5-fold train CV macro F1
+ComplementNB,0.33785129485204507,0.3425591694238275,0.01090196669181066,0.37729042670705387,"{""model__alpha"": 0.01, ""model__norm"": false}",5-fold train CV macro F1
+BernoulliNB,0.6152644124098418,0.6212601923344447,0.022403342930638222,0.5766691957611387,"{""binary__threshold"": 0.0, ""model__alpha"": 0.1}",5-fold train CV macro F1
+DecisionTree,0.7267362652211011,0.7323729711441223,0.041849521819363245,0.7170596105130718,"{""model__class_weight"": null, ""model__criterion"": ""gini"", ""model__max_depth"": 12, ""model__min_samples_leaf"": 1}",5-fold train CV macro F1
+LDA,0.7064796848254578,0.7150381152387585,0.0322476087938847,0.7116229889686184,"{""model__shrinkage"": 0.1, ""model__solver"": ""lsqr""}",5-fold train CV macro F1
+SVM,0.7479216325999252,0.7752514485287568,0.025388328696709046,0.7656863716961163,"{""model__C"": 10, ""model__class_weight"": null, ""model__gamma"": ""scale"", ""model__kernel"": ""rbf""}",5-fold train CV macro F1
+kNN,0.7263853192859687,0.7518425640818351,0.02388586560082247,0.7398019668747197,"{""model__n_neighbors"": 3, ""model__p"": 1, ""model__weights"": ""distance""}",5-fold train CV macro F1

@@ -1,0 +1,17 @@
+{
+  "model__n_neighbors": [
+    3,
+    5,
+    9,
+    15,
+    25
+  ],
+  "model__weights": [
+    "uniform",
+    "distance"
+  ],
+  "model__p": [
+    1,
+    2
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "model__solver": [
+      "svd"
+    ]
+  },
+  {
+    "model__solver": [
+      "lsqr"
+    ],
+    "model__shrinkage": [
+      "auto",
+      0.1,
+      0.5,
+      0.9
+    ]
+  }
+]

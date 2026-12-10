@@ -1,0 +1,36 @@
+[
+  {
+    "model__kernel": [
+      "linear"
+    ],
+    "model__C": [
+      0.1,
+      1,
+      10
+    ],
+    "model__class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  {
+    "model__kernel": [
+      "rbf"
+    ],
+    "model__C": [
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "model__gamma": [
+      "scale",
+      0.01,
+      0.1
+    ],
+    "model__class_weight": [
+      null,
+      "balanced"
+    ]
+  }
+]

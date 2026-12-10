@@ -1,0 +1,4 @@
+{
+  "model__shrinkage": 0.1,
+  "model__solver": "lsqr"
+}

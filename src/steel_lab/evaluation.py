@@ -48,7 +48,10 @@ def evaluate(name, estimator, X, y, output: Path, probabilities=None, prediction
     model_dir.mkdir(parents=True, exist_ok=True)
     report = classification_report(y, predictions, labels=range(7),
         target_names=CLASSES, output_dict=True, zero_division=0)
-    pd.DataFrame(report).T.to_csv(model_dir / "classification_report.csv")
+    # accuracy — скаляр, а не строка с precision/recall/support. Она уже есть
+    # в общей таблице; в этот CSV включаем только классы и усреднения.
+    pd.DataFrame({key: value for key, value in report.items()
+                  if isinstance(value, dict)}).T.to_csv(model_dir / "classification_report.csv")
     pd.DataFrame(confusion_matrix(y, predictions, labels=range(7)),
         index=CLASSES, columns=CLASSES).to_csv(model_dir / "confusion_matrix.csv")
     table = pd.DataFrame({"source_row": y.index, "true_class": np.asarray(y),

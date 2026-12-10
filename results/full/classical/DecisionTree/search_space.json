@@ -1,0 +1,22 @@
+{
+  "model__max_depth": [
+    3,
+    5,
+    8,
+    12,
+    null
+  ],
+  "model__min_samples_leaf": [
+    1,
+    3,
+    10
+  ],
+  "model__criterion": [
+    "gini",
+    "entropy"
+  ],
+  "model__class_weight": [
+    null,
+    "balanced"
+  ]
+}

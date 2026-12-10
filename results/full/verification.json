@@ -1,0 +1,31 @@
+{
+  "split_disjoint": true,
+  "metrics_recalculated": true,
+  "reloaded_models_verified": [
+    "GaussianNB",
+    "MultinomialNB",
+    "ComplementNB",
+    "BernoulliNB",
+    "DecisionTree",
+    "LDA",
+    "SVM",
+    "kNN",
+    "TensorFlow"
+  ],
+  "tensorboard_experiments_verified": [
+    "baseline",
+    "epochs_1",
+    "epochs_2",
+    "batch_size_1",
+    "batch_size_2",
+    "hidden_layers_1",
+    "hidden_layers_2",
+    "hidden_layers_3",
+    "activation_1",
+    "activation_2",
+    "learning_rate_1",
+    "learning_rate_2",
+    "dropout_1",
+    "balanced_classes_1"
+  ]
+}
