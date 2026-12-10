@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steel-plates-classification-lab"
+version = "1.0.0"
+description = "Classification experiments on UCI Steel Plates Faults"
+requires-python = ">=3.10,<3.14"
+dynamic = ["dependencies"]
+
+[project.scripts]
+steel-lab = "steel_lab.runner:main"
+steel-predict = "steel_lab.predict:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]

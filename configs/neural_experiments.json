@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "hidden_layers": [64, 32],
+    "activation": "relu",
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "epochs": 60,
+    "dropout": 0.0,
+    "balanced_classes": false
+  },
+  "variations": {
+    "epochs": [30, 120],
+    "batch_size": [16, 64],
+    "hidden_layers": [[32], [64], [64, 32, 16]],
+    "activation": ["tanh", "sigmoid"],
+    "learning_rate": [0.0003, 0.003],
+    "dropout": [0.2],
+    "balanced_classes": [true]
+  }
+}
